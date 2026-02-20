@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>RESERVA HOTEL</h1>
+    <form action="procesa.php" onsubmit="return reservaHotel()" method="post">
+        <p>
+        <label for="nombre">Nombre y apellido</label>
+        <input type="text" id="nombre">
+        </p>
+
+        <p>
+        <label for="dias">Dias de alojamiento</label>
+        <input type="number" id="dias">
+        </p>
+
+        <p>
+        <label for="fumador">fumador</label>
+        <input type="checkbox" id="fumador">
+        </p>
+
+        <p>
+        <label for="fecha">Fecha de alojamiento</label>
+        <input type="date" id="fecha">
+        </p>
+
+        <p>
+            <input type="submit" id="enviar" value="reserva">
+        </p>
+    </form>
+
+    <script>
+        function reservaHotel() {
+            let nombre=document.getElementById("nombre").value;
+
+            let dias=document.getElementById("dias").value;
+
+            let fecha=document.getElementById("fecha").value;
+
+            let fumador=document.getElementById("fumador").checked;
+
+            let enviar=document.getElementById("enviar").value;
+
+            if (nombre.length<10) {
+                alert ("Debe poner mas de 10 caracteres");
+                document.getElementById("nombre").focus();
+                return false;
+            }
+            if (dias<3) {
+                alert ("Acorde al precio debe ser mas de 3 dias");
+                document.getElementById("dias").focus();
+                return false;
+            }
+
+            if (fumador==true) {
+                alert("No se permite fumadores");
+                return false;  
+            }
+
+            if (fecha<2026) {
+                alert ("No puede ser menor que 2026");
+                document.getElementById("fecha").focus();
+                return false;
+            }
+
+
+        }
+    </script>
+</body>
+</html>
