@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        .aviso {
+            color: red;
+            font-size: .8em;
+        }
+    </style>
 </head>
 <body>
     <h1>RESERVA HOTEL</h1>
@@ -11,21 +17,25 @@
         <p>
         <label for="nombre">Nombre y apellido</label>
         <input type="text" id="nombre">
+        <p id="aviso-nombre" class="aviso"></p>
         </p>
 
         <p>
         <label for="dias">Dias de alojamiento</label>
         <input type="number" id="dias">
+        <p id="aviso-dias" class="aviso"></p>
         </p>
 
         <p>
         <label for="fumador">fumador</label>
         <input type="checkbox" id="fumador">
+        <p id="aviso-fumador" class="aviso"></p>
         </p>
 
         <p>
         <label for="fecha">Fecha de alojamiento</label>
         <input type="date" id="fecha">
+        <p id="aviso-fecha" class="aviso"></p>
         </p>
 
         <p>
@@ -46,24 +56,24 @@
             let enviar=document.getElementById("enviar").value;
 
             if (nombre.length<10) {
-                alert ("Debe poner mas de 10 caracteres");
-                document.getElementById("nombre").focus();
+                document.getElementById("aviso-nombre").innerHTML = "Debe poner mas de 10 caracteres";
+                document.getElementById("aviso-nombre").focus();
                 return false;
             }
             if (dias<3) {
-                alert ("Acorde al precio debe ser mas de 3 dias");
-                document.getElementById("dias").focus();
+                document.getElementById("aviso-dias").innerHTML = "Acorde al precio debe ser mas de 3 dias";
+                document.getElementById("aviso-dias").focus();
                 return false;
             }
 
             if (fumador==true) {
-                alert("No se permite fumadores");
+                document.getElementById("aviso-fumador").innerHTML = "No se permite fumadores";
                 return false;  
             }
 
             if (fecha<2026) {
-                alert ("No puede ser menor que 2026");
-                document.getElementById("fecha").focus();
+                document.getElementById("aviso-fecha").innerHTML = "No puede ser menor que 2026";
+                document.getElementById("aviso-fecha").focus();
                 return false;
             }
 
